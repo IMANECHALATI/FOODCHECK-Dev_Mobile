@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : FoodCheck
+    Fichier : menu_history_item.xml
+    Description : PopupMenu d'un produit de l'historique
+    Responsable(s) :
+    - Youssef [NOM]
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_hist_view"
+        android:title="@string/hist_action_view" />
+    <item
+        android:id="@+id/action_hist_share"
+        android:title="@string/hist_action_share" />
+    <item
+        android:id="@+id/action_hist_delete"
+        android:title="@string/hist_action_delete" />
+</menu>
