@@ -1,0 +1,24 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/white" android:orientation="vertical">
+    <include layout="@layout/toolbar_main"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:background="@color/background">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+            <TextView style="@style/FoodCheck.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:text="@string/nut_label_allergens"/>
+            <!--  Les CheckBox sont ajoutees depuis le code (une par allergene)  -->
+            <LinearLayout android:id="@+id/container_allergens" style="@style/FoodCheck.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+            <TextView style="@style/FoodCheck.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:layout_marginBottom="10dp" android:text="@string/nut_label_alert_mode"/>
+            <RadioGroup android:id="@+id/rg_alert_mode" style="@style/FoodCheck.Card" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <RadioButton android:id="@+id/rb_mode_dialog" android:layout_width="match_parent" android:layout_height="wrap_content" android:buttonTint="@color/green_primary" android:text="@string/nut_mode_dialog"/>
+                <RadioButton android:id="@+id/rb_mode_banner" android:layout_width="match_parent" android:layout_height="wrap_content" android:buttonTint="@color/green_primary" android:text="@string/nut_mode_banner"/>
+            </RadioGroup>
+            <TextView style="@style/FoodCheck.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:layout_marginBottom="10dp" android:text="@string/nut_label_notifications"/>
+            <LinearLayout style="@style/FoodCheck.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/sw_notifications" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/nut_switch_notifications"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:id="@+id/tv_reminder_time" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="@color/text_primary"/>
+                    <Button android:id="@+id/btn_pick_time" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/nut_btn_change" android:textAllCaps="false"/>
+                </LinearLayout>
+            </LinearLayout>
+            <Button android:id="@+id/btn_save_prefs" style="@style/FoodCheck.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:text="@string/nut_btn_save"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

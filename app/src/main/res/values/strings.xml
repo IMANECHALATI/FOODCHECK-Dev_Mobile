@@ -1,0 +1,73 @@
+<resources>
+    <string name="title_nutrition">Analyse nutritionnelle</string>
+    <string name="title_allergen_settings">Paramètres des allergènes</string>
+    <string name="title_alerts">Mes alertes</string>
+
+    <string-array name="nut_allergen_labels">
+        <item>Lait</item>
+        <item>Arachides</item>
+        <item>Gluten</item>
+        <item>Œufs</item>
+        <item>Poisson</item>
+        <item>Soja</item>
+        <item>Fruits à coque</item>
+        <item>Sésame</item>
+    </string-array>
+
+    <string name="nut_product_title">%1$s · %2$s</string>
+    <string name="nut_product_missing">Produit introuvable</string>
+    <string name="nut_warning_icon">⚠</string>
+    <string name="nut_alert_title">Allergène détecté</string>
+    <string name="nut_alert_contains">Ce produit contient : %1$s</string>
+    <string name="nut_alert_dialog">%1$s contient un allergène que vous souhaitez éviter : %2$s.\n\nVérifiez toujours l\'étiquette du produit.</string>
+    <string name="nut_no_prefs">Vous n\'avez sélectionné aucun allergène à éviter. Ajoutez-en dans vos paramètres.</string>
+    <string name="nut_no_allergen_data">✓ Aucun allergène déclaré pour ce produit.\nAttention : l\'absence d\'information ne garantit pas l\'absence d\'allergène.</string>
+    <string name="nut_no_match">✓ Aucun de vos allergènes n\'est déclaré pour ce produit.</string>
+
+    <string name="nut_label_per_100g">Valeurs pour 100 g</string>
+    <string name="nut_energy">Énergie</string>
+    <string name="nut_fat">Matières grasses</string>
+    <string name="nut_saturated">dont acides gras saturés</string>
+    <string name="nut_sugars">Sucres</string>
+    <string name="nut_salt">Sel</string>
+    <string name="nut_proteins">Protéines</string>
+    <string name="nut_fiber">Fibres</string>
+    <string name="nut_nutriscore">Nutri-Score</string>
+    <string name="nut_not_available">Non disponible</string>
+
+    <string name="nut_score_source">Nutri-Score fourni par la base</string>
+    <string name="nut_score_missing">Nutri-Score non fourni par la base</string>
+    <string name="nut_source_name">Open Food Facts</string>
+    <string name="nut_missing_item">•  %1$s : donnée absente</string>
+    <string name="nut_all_data">•  Toutes les données nutritionnelles sont disponibles</string>
+    <string name="nut_absence_note">(l\'absence d\'info ≠ absence d\'allergène)</string>
+
+    <string name="nut_btn_alert_me">◉   M\'alerter sur ces allergènes</string>
+    <string name="nut_btn_edit_allergens">Modifier mes allergènes</string>
+    <string name="nut_alert_entry">%1$s — %2$s (%3$s)</string>
+    <string name="nut_alert_saved_title">Alerte enregistrée</string>
+    <string name="nut_alert_saved_msg">L\'alerte a été ajoutée à votre liste.</string>
+    <string name="nut_see_alerts">Voir mes alertes</string>
+    <string name="nut_menu_share">Partager l\'analyse</string>
+    <string name="nut_share_text">%1$s : Nutri-Score %2$s, énergie %3$s pour 100 g (analyse FoodCheck)</string>
+    <string name="nut_ok">OK</string>
+
+    <string name="nut_label_allergens">Allergènes à éviter</string>
+    <string name="nut_label_alert_mode">Affichage des alertes</string>
+    <string name="nut_mode_dialog">Boîte de dialogue + bandeau</string>
+    <string name="nut_mode_banner">Bandeau seulement</string>
+    <string name="nut_label_notifications">Notifications</string>
+    <string name="nut_switch_notifications">Recevoir des notifications d\'alerte</string>
+    <string name="nut_reminder_time">Rappel quotidien à %1$s</string>
+    <string name="nut_btn_change">Changer</string>
+    <string name="nut_btn_save">Enregistrer</string>
+    <string name="nut_prefs_saved">Préférences enregistrées (%1$d allergène(s))</string>
+
+    <string name="nut_alerts_hint">Touchez une alerte pour la lire, appui long pour la supprimer.</string>
+    <string name="nut_alerts_empty">Aucune alerte</string>
+    <string name="nut_btn_clear_alerts">Effacer toutes les alertes</string>
+    <string name="nut_clear_confirm">Supprimer toutes les alertes ?</string>
+    <string name="nut_delete_alert">Supprimer cette alerte ?</string>
+    <string name="nut_delete">Supprimer</string>
+    <string name="nut_cancel">Annuler</string>
+</resources>
