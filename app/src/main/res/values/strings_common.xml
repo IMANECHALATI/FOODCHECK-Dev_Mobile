@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    Projet : FoodCheck
-    Fichier : strings_common.xml
-    Description : Textes communs (navigation, Nutri-Score)
-    Responsable(s) :
-    - Imane CHALATI
--->
+
 <resources>
     <string name="nav_scan">Scan</string>
     <string name="nav_history">Historique</string>

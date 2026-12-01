@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    Projet : FoodCheck
-    Fichier : menu_bottom_nav.xml
-    Description : Onglets de la barre de navigation du bas
-    Responsable(s) :
-    - Imane CHALATI
--->
+
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/nav_scan"

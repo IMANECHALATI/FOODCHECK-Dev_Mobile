@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : FoodCheck
+    Fichier : menu_home.xml
+    Description : Menu d'options de l'ecran d'accueil
+    Responsable(s) :
+    - Youssef [NOM]
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_home_alerts"
+        android:title="@string/home_btn_alerts" />
+    <item
+        android:id="@+id/action_home_settings"
+        android:title="@string/home_menu_settings" />
+    <item
+        android:id="@+id/action_home_about"
+        android:title="@string/home_menu_about" />
+</menu>

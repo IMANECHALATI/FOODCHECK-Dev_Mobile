@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : FoodCheck
+    Fichier : strings_home.xml
+    Description : Textes des modules accueil et historique
+    Responsable(s) :
+    - Youssef [NOM]
+-->
+<resources>
+    <string name="title_home">FoodCheck</string>
+    <string name="title_history">Historique</string>
+
+    <string name="home_welcome">Bonjour, %1$s 👋</string>
+    <string name="home_guest">invité</string>
+    <string name="home_subtitle">Scannez, analysez, mangez mieux</string>
+    <string name="home_logo_desc">Logo FoodCheck</string>
+    <string name="home_label_method">Choisir une méthode de recherche</string>
+    <string name="home_card_scan_title">Scanner un produit</string>
+    <string name="home_card_scan_sub">Utiliser la caméra du téléphone</string>
+    <string name="home_card_manual_title">Saisir le code-barres</string>
+    <string name="home_card_manual_sub">Si le scan ne fonctionne pas</string>
+    <string name="home_chevron">›</string>
+    <string name="home_label_last">Dernier produit analysé</string>
+    <string name="home_no_history">Aucun produit analysé pour le moment.</string>
+    <string name="home_btn_alerts">Mes alertes</string>
+    <string name="home_menu_settings">Paramètres des allergènes</string>
+    <string name="home_menu_about">À propos</string>
+    <string name="home_about_msg">FoodCheck vous aide à consulter les informations d\'un produit alimentaire et à repérer les allergènes déclarés. Données : Open Food Facts. Projet de Développement Mobile, EMSI 2026-2027.</string>
+    <string name="home_quit_title">Quitter</string>
+    <string name="home_quit_msg">Voulez-vous quitter FoodCheck ?</string>
+    <string name="home_yes">Oui</string>
+    <string name="home_no">Non</string>
+    <string name="home_ok">OK</string>
+
+    <string name="hist_search_hint">Rechercher un produit…</string>
+    <string name="hist_empty">Aucun produit trouvé</string>
+    <string name="hist_count">%1$d produit(s) affiché(s) sur %2$d</string>
+    <string name="hist_item_image_desc">Image du produit</string>
+    <string name="hist_scanned_today">Scanné aujourd\'hui à %1$s</string>
+    <string name="hist_scanned_yesterday">Scanné hier à %1$s</string>
+    <string name="hist_scanned_on">Scanné le %1$s</string>
+    <string name="hist_action_view">Voir le détail</string>
+    <string name="hist_action_share">Partager</string>
+    <string name="hist_action_delete">Supprimer</string>
+    <string name="hist_share_text">Produit vérifié avec FoodCheck : %1$s (code %2$s)</string>
+    <string name="hist_delete_title">Supprimer le produit</string>
+    <string name="hist_delete_msg">Supprimer « %1$s » de l\'historique ?</string>
+    <string name="hist_confirm">Supprimer</string>
+    <string name="hist_cancel">Annuler</string>
+    <string name="hist_deleted">Produit supprimé</string>
+    <string name="hist_menu_filter_date">Filtrer par date</string>
+    <string name="hist_menu_show_all">Tout afficher</string>
+    <string name="hist_filter_info">Scannés le %1$s  ✕</string>
+</resources>

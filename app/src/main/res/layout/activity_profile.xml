@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    Projet : FoodCheck
-    Fichier : activity_profile.xml
-    Description : Interface graphique - Profil (maquette v2)
-    Responsable:
-    - Salma El Angui
--->
+
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root"
