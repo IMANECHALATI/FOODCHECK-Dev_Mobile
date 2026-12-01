@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : FoodCheck
+    Fichier : bg_alert_banner.xml
+    Description : Forme : bandeau rouge d'allergene detecte
+    Responsable(s) :
+    - Imane CHALATI
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/danger_light" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+    <item
+        android:width="8dp"
+        android:gravity="start">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/danger" />
+        </shape>
+    </item>
+</layer-list>

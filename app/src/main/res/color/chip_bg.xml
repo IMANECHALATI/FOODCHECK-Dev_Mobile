@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : FoodCheck
+    Fichier : chip_bg.xml
+    Description : Fond des chips d'allergenes (coche / non coche)
+    Responsable(s) :
+    - Salma [NOM]
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/green_primary" android:state_checked="true" />
+    <item android:color="@color/white" />
+</selector>
