@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : FoodCheck
+    Fichier : menu_product.xml
+    Description : Menu d'options de la fiche produit
+    Responsable(s) :
+    - Imane CHALATI
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_favorite"
+        android:icon="@drawable/ic_favorite_border"
+        android:title="@string/prod_menu_favorite"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_share_product"
+        android:title="@string/prod_menu_share"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_save_product"
+        android:title="@string/prod_btn_save"
+        app:showAsAction="never" />
+</menu>

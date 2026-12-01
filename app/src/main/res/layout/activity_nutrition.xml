@@ -1,0 +1,45 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/white" android:orientation="vertical">
+    <include layout="@layout/toolbar_main"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:background="@color/background">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+            <TextView android:id="@+id/tv_nut_product" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:textColor="@color/text_primary" android:textSize="17sp" android:textStyle="bold"/>
+            <!--  Bandeau "Allergene detecte"  -->
+            <LinearLayout android:id="@+id/banner_alert" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_alert_banner" android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="24dp" android:paddingBottom="24dp" android:paddingStart="28dp" android:paddingEnd="20dp" android:visibility="gone">
+                <TextView android:id="@+id/tv_banner_icon" android:layout_width="44dp" android:layout_height="44dp" android:background="@drawable/bg_circle" android:gravity="center" android:text="@string/nut_warning_icon" android:textColor="@color/white" android:textSize="16sp"/>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="20dp" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/nut_alert_title" android:textColor="@color/danger" android:textSize="15sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/tv_banner_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:textColor="@color/text_primary" android:textSize="13sp"/>
+                </LinearLayout>
+            </LinearLayout>
+            <!--  Message quand aucun allergene a eviter n'est trouve  -->
+            <TextView android:id="@+id/tv_allergen_info" style="@style/FoodCheck.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="20dp" android:textColor="@color/text_primary" android:textSize="13sp" android:visibility="gone"/>
+            <TextView style="@style/FoodCheck.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:layout_marginBottom="8dp" android:text="@string/nut_label_per_100g"/>
+            <TableLayout android:id="@+id/table_nutrition" android:layout_width="match_parent" android:layout_height="wrap_content" android:stretchColumns="*">
+                <TableRow>
+                    <include android:id="@+id/tile_energy" layout="@layout/item_nutrient_tile" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_margin="6dp" android:layout_weight="1"/>
+                    <include android:id="@+id/tile_fat" layout="@layout/item_nutrient_tile" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_margin="6dp" android:layout_weight="1"/>
+                </TableRow>
+                <TableRow>
+                    <include android:id="@+id/tile_saturated" layout="@layout/item_nutrient_tile" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_margin="6dp" android:layout_weight="1"/>
+                    <include android:id="@+id/tile_sugars" layout="@layout/item_nutrient_tile" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_margin="6dp" android:layout_weight="1"/>
+                </TableRow>
+                <TableRow>
+                    <include android:id="@+id/tile_salt" layout="@layout/item_nutrient_tile" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_margin="6dp" android:layout_weight="1"/>
+                    <include android:id="@+id/tile_proteins" layout="@layout/item_nutrient_tile" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_margin="6dp" android:layout_weight="1"/>
+                </TableRow>
+            </TableLayout>
+            <!--  Carte Nutri-Score  -->
+            <LinearLayout style="@style/FoodCheck.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:gravity="center_vertical" android:orientation="horizontal" android:padding="24dp">
+                <TextView android:id="@+id/tv_nut_letter" android:layout_width="72dp" android:layout_height="72dp" android:background="@drawable/bg_circle" android:gravity="center" android:textColor="@color/white" android:textSize="20sp" android:textStyle="bold"/>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="20dp" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/tv_nut_source" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/text_secondary" android:textSize="12sp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/nut_source_name" android:textColor="@color/text_secondary" android:textSize="12sp"/>
+                </LinearLayout>
+            </LinearLayout>
+            <TextView android:id="@+id/tv_missing_data" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:lineSpacingExtra="4dp" android:paddingStart="8dp" android:paddingEnd="8dp" android:textColor="@color/text_secondary" android:textSize="12sp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:paddingStart="8dp" android:paddingEnd="8dp" android:text="@string/nut_absence_note" android:textColor="@color/text_secondary" android:textSize="11sp"/>
+            <Button android:id="@+id/btn_alert_me" style="@style/FoodCheck.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:text="@string/nut_btn_alert_me"/>
+            <Button android:id="@+id/btn_edit_allergens" style="@style/FoodCheck.ButtonOutlined" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="@string/nut_btn_edit_allergens"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

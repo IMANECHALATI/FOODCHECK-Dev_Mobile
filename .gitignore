@@ -13,5 +13,12 @@
 .externalNativeBuild
 .cxx
 local.properties
+<<<<<<< HEAD
 # Android Studio local configuration
 .idea/
+=======
+
+.idea/
+
+/FOODCHECK-Dev_Mobile/
+>>>>>>> 1e3c4229302647f1a4806a370e0b82591e653fbc

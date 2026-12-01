@@ -1,0 +1,5 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/action_nut_share" android:title="@string/nut_menu_share" app:showAsAction="never"/>
+    <item android:id="@+id/action_nut_alerts" android:title="@string/title_alerts" app:showAsAction="never"/>
+    <item android:id="@+id/action_nut_settings" android:title="@string/title_allergen_settings" app:showAsAction="never"/>
+</menu>

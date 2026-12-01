@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : FoodCheck
+    Fichier : strings_product.xml
+    Description : Textes du module produit
+    Responsable(s) :
+    - Imane CHALATI
+-->
+<resources>
+    <string name="title_product">Fiche produit</string>
+    <string name="loading">Recherche du produit…</string>
+    <string name="prod_image_desc">Image du produit</string>
+    <string name="prod_image_caption">Image du produit (OFF)</string>
+    <string name="prod_barcode">Code : %1$s</string>
+    <string name="prod_nutriscore">Nutri-Score %1$s</string>
+    <string name="prod_nutriscore_unknown">Nutri-Score inconnu</string>
+    <string name="prod_ingredients_label">Ingrédients</string>
+    <string name="prod_allergens_declared">Allergènes déclarés : %1$s</string>
+    <string name="prod_allergens_none">aucun</string>
+    <string name="prod_no_data">Information non disponible</string>
+    <string name="prod_disclaimer">Données indicatives : vérifiez toujours l\'étiquette, surtout en cas d\'allergie.</string>
+    <string name="prod_btn_nutrition">Voir l\'analyse nutritionnelle</string>
+    <string name="prod_btn_save">Enregistrer dans l\'historique</string>
+    <string name="prod_btn_save_star">★  Enregistrer dans l\'historique</string>
+    <string name="prod_btn_retry">Saisir un autre code</string>
+    <string name="prod_saved">Produit enregistré dans l\'historique</string>
+    <string name="prod_already_saved">Déjà dans l\'historique : date mise à jour</string>
+    <string name="prod_not_found">Produit introuvable pour le code %1$s</string>
+    <string name="prod_menu_favorite">Favori</string>
+    <string name="prod_menu_share">Partager</string>
+    <string name="prod_favorite_on">Ajouté aux favoris</string>
+    <string name="prod_favorite_off">Retiré des favoris</string>
+    <string name="prod_share_text">J\'ai vérifié %1$s (%2$s) avec FoodCheck : Nutri-Score %3$s.</string>
+</resources>
