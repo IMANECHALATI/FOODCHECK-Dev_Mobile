@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : FoodCheck
+    Fichier : scan_corners.xml
+    Description : Coins verts du cadre de scan
+    Responsable(s) :
+    - Imane CHALATI
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="140dp"
+    android:viewportWidth="100"
+    android:viewportHeight="70">
+    <path
+        android:pathData="M2,16V2H16 M84,2H98V16 M2,54V68H16 M98,54V68H84"
+        android:strokeWidth="3"
+        android:strokeColor="@color/scan_green" />
+</vector>
