@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : FoodCheck
+    Fichier : strings_common.xml
+    Description : Textes communs (navigation, Nutri-Score)
+    Responsable(s) :
+    - Imane CHALATI
+-->
+<resources>
+    <string name="nav_scan">Scan</string>
+    <string name="nav_history">Historique</string>
+    <string name="nav_profile">Profil</string>
+
+    <string name="nutri_label_a">Excellent</string>
+    <string name="nutri_label_b">Bon</string>
+    <string name="nutri_label_c">Moyen</string>
+    <string name="nutri_label_d">Médiocre</string>
+    <string name="nutri_label_e">Mauvais</string>
+    <string name="nutri_label_unknown">Non disponible</string>
+</resources>

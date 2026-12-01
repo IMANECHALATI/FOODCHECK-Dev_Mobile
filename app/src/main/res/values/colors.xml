@@ -1,5 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : FoodCheck
+    Fichier : colors.xml
+    Description : Palette de couleurs commune (maquettes v2)
+    Responsable(s) :
+    - Imane CHALATI
+-->
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="green_primary">#FF18673A</color>
+    <color name="green_dark">#FF0F4D2A</color>
+    <color name="green_light">#FFE8F3EC</color>
+    <color name="green_border">#FFC5DCCB</color>
+
+    <color name="background">#FFF5F5F3</color>
+    <color name="card_alt">#FFF1F1EE</color>
+    <color name="card_shadow">#FFE3E3DF</color>
+    <color name="border">#FFE6E6E2</color>
+    <color name="overlay">#B3FFFFFF</color>
+
+    <color name="text_primary">#FF1F2421</color>
+    <color name="text_secondary">#FF6B6F6C</color>
+    <color name="nav_inactive">#FF7A7E7B</color>
+
+    <color name="danger">#FFC62828</color>
+    <color name="danger_light">#FFFDECEA</color>
+    <color name="danger_border">#FFEBC0C0</color>
+
+    <color name="camera_bg">#FF1F2620</color>
+    <color name="scan_green">#FF6EE08A</color>
+    <color name="camera_text">#FF9AA39C</color>
+
+    <color name="tile_orange">#FFFCF0E3</color>
+    <color name="tile_blue">#FFE6F0FA</color>
+    <color name="tile_purple">#FFF0EDFA</color>
+    <color name="tile_yellow">#FFFAF4E1</color>
+
+    <color name="nutri_a">#FF038141</color>
+    <color name="nutri_b">#FF85BB2F</color>
+    <color name="nutri_c">#FFFECB02</color>
+    <color name="nutri_d">#FFEE8100</color>
+    <color name="nutri_e">#FFE63E11</color>
+    <color name="nutri_unknown">#FF9E9E9E</color>
 </resources>
