@@ -8,7 +8,7 @@
 -->
 <resources>
     <!-- Theme commun : pas d'ActionBar systeme, chaque ecran inclut une Toolbar blanche -->
-    <style name="Base.Theme.FoodChek" parent="Theme.MaterialComponents.Light.NoActionBar">
+    <style name="Base.Theme.FoodCheck" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="colorPrimary">@color/green_primary</item>
         <item name="colorPrimaryVariant">@color/green_dark</item>
         <item name="colorOnPrimary">@color/white</item>
@@ -19,5 +19,5 @@
         <item name="android:windowLightStatusBar">true</item>
     </style>
 
-    <style name="Theme.FoodChek" parent="Base.Theme.FoodChek" />
+    <style name="Theme.FoodCheck" parent="Base.Theme.FoodCheck" />
 </resources>

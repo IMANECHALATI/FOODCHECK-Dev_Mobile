@@ -3,13 +3,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.foodchek"
+    namespace = "com.example.foodcheck"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.foodchek"
+        applicationId = "com.example.foodcheck"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

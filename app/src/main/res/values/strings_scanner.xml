@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : FoodCheck
+    Fichier : strings_scanner.xml
+    Description : Textes du module scanner et saisie manuelle
+    Responsable(s) :
+    - Douha [NOM]
+-->
+<resources>
+    <string name="title_scanner">Scanner un produit</string>
+    <string name="title_manual_search">Saisie manuelle</string>
+
+    <string name="scan_tap_hint">Touchez le cadre pour simuler un scan</string>
+    <string name="scan_frame_desc">Cadre de scan</string>
+    <string name="scan_formats">EAN-13 / EAN-8 / UPC</string>
+    <string name="scan_instruction_title">Placez le code-barres</string>
+    <string name="scan_instruction_sub">dans le cadre</string>
+    <string name="scan_searching">Recherche du code-barres…</string>
+    <string name="scan_last_code">Dernier code détecté : %1$s</string>
+    <string name="scan_btn_manual">Saisir le code manuellement</string>
+    <string name="scan_permission_note">La permission caméra est requise pour scanner</string>
+    <string name="scan_detected_title">Code-barres détecté</string>
+    <string name="scan_detected_msg">Code : %1$s\nVoulez-vous rechercher ce produit ?</string>
+    <string name="scan_btn_search">Rechercher</string>
+    <string name="scan_btn_rescan">Scanner à nouveau</string>
+    <string name="scan_failed_title">Code non détecté</string>
+    <string name="scan_failed_msg">Le code-barres est illisible. Réessayez avec plus de lumière ou saisissez-le manuellement.</string>
+    <string name="scan_btn_retry">Réessayer</string>
+
+    <string name="scan_manual_title">Rechercher un produit</string>
+    <string name="scan_manual_subtitle">Saisissez les chiffres sous le code-barres.</string>
+    <string name="scan_label_type">Type de code</string>
+    <string name="scan_label_code">Code-barres</string>
+    <string name="scan_hint_code">Ex. 3038350013205</string>
+    <string name="scan_length_hint">%1$d chiffres attendus</string>
+    <string name="scan_label_examples">Exemples à tester</string>
+    <string name="scan_example_1">3038350013205 · Sauce tomate basilic</string>
+    <string name="scan_example_2">3245412047112 · Lait demi-écrémé</string>
+    <string name="scan_example_3">7622210449283 · Prince goût chocolat</string>
+    <string name="scan_btn_back_scanner">Revenir au scanner</string>
+    <string name="scan_err_empty">Saisissez un code-barres</string>
+    <string name="scan_err_digits">Le code ne doit contenir que des chiffres</string>
+    <string name="scan_err_length">Le code doit contenir %1$d chiffres</string>
+
+    <string-array name="scan_barcode_types">
+        <item>EAN-13</item>
+        <item>EAN-8</item>
+        <item>UPC-A</item>
+    </string-array>
+</resources>
