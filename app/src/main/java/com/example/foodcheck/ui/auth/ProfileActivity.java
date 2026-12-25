@@ -49,10 +49,8 @@ public class ProfileActivity extends AppCompatActivity {
         ScreenHelper.setupBottomNav(this, R.id.nav_profile);
 
         user = SessionManager.getCurrentUser();
-        if (user == null) {   // personne n'est connecte
-            startActivity(new Intent(this, LoginActivity.class));
-            finish();
-            return;
+        if (user == null) {
+            return;   // personne n'est connecte : FoodCheckApp ferme deja cet ecran
         }
         users = new UserRepository(this);
         chipGroup = findViewById(R.id.chip_group_allergens);
