@@ -4,21 +4,26 @@
     Fichier : strings_scanner.xml
     Description : Textes du module scanner et saisie manuelle
     Responsable(s) :
-    - Douha [NOM]
+    - Douha EL HANBALI
 -->
 <resources>
     <string name="title_scanner">Scanner un produit</string>
     <string name="title_manual_search">Saisie manuelle</string>
 
-    <string name="scan_tap_hint">Touchez le cadre pour simuler un scan</string>
+    <string name="scan_tap_hint">Présentez le code-barres dans le cadre</string>
     <string name="scan_frame_desc">Cadre de scan</string>
     <string name="scan_formats">EAN-13 / EAN-8 / UPC</string>
     <string name="scan_instruction_title">Placez le code-barres</string>
     <string name="scan_instruction_sub">dans le cadre</string>
-    <string name="scan_searching">Recherche du code-barres…</string>
     <string name="scan_last_code">Dernier code détecté : %1$s</string>
     <string name="scan_btn_manual">Saisir le code manuellement</string>
     <string name="scan_permission_note">La permission caméra est requise pour scanner</string>
+    <string name="scan_hint_allow">Touchez le cadre pour autoriser la caméra</string>
+    <string name="scan_denied_title">Caméra non autorisée</string>
+    <string name="scan_denied_msg">FoodCheck a besoin de la caméra pour lire le code-barres. Vous pouvez aussi saisir le code manuellement.</string>
+    <string name="scan_denied_settings_msg">La caméra est bloquée pour FoodCheck. Autorisez-la dans les paramètres de l\'application, ou saisissez le code manuellement.</string>
+    <string name="scan_btn_settings">Paramètres</string>
+    <string name="scan_camera_error">Caméra indisponible. Saisissez le code manuellement.</string>
     <string name="scan_detected_title">Code-barres détecté</string>
     <string name="scan_detected_msg">Code : %1$s\nVoulez-vous rechercher ce produit ?</string>
     <string name="scan_btn_search">Rechercher</string>
