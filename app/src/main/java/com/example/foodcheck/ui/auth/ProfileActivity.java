@@ -23,8 +23,9 @@ import androidx.core.content.ContextCompat;
 
 import com.example.foodcheck.R;
 import com.example.foodcheck.data.AllergenPrefs;
-import com.example.foodcheck.data.FakeUsers;
+import com.example.foodcheck.data.DbExecutor;
 import com.example.foodcheck.data.SessionManager;
+import com.example.foodcheck.data.UserRepository;
 import com.example.foodcheck.model.User;
 import com.example.foodcheck.ui.common.ScreenHelper;
 import com.example.foodcheck.ui.history.HistoryActivity;
@@ -35,6 +36,7 @@ import com.google.android.material.chip.ChipGroup;
 public class ProfileActivity extends AppCompatActivity {
 
     private User user;
+    private UserRepository users;
     private ChipGroup chipGroup;
     private Button btnNotifications;
 
@@ -46,7 +48,11 @@ public class ProfileActivity extends AppCompatActivity {
         ScreenHelper.setupScreen(this, R.string.title_profile, false);
         ScreenHelper.setupBottomNav(this, R.id.nav_profile);
 
-        user = FakeUsers.getCurrentUser();
+        user = SessionManager.getCurrentUser();
+        if (user == null) {
+            return;   // personne n'est connecte : FoodCheckApp ferme deja cet ecran
+        }
+        users = new UserRepository(this);
         chipGroup = findViewById(R.id.chip_group_allergens);
         btnNotifications = findViewById(R.id.btn_notifications);
 
@@ -144,15 +150,24 @@ public class ProfileActivity extends AppCompatActivity {
             if (last.isEmpty()) { etLast.setError(getString(R.string.auth_err_required)); return; }
             if (first.isEmpty()) { etFirst.setError(getString(R.string.auth_err_required)); return; }
             if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) { etEmail.setError(getString(R.string.auth_err_email)); return; }
-            User other = FakeUsers.findByEmail(email);
-            if (other != null && other != user) { etEmail.setError(getString(R.string.auth_err_email_used)); return; }
 
-            user.setLastName(last);
-            user.setFirstName(first);
-            user.setEmail(email);
-            showUser();   // actualisation de l'affichage
-            Toast.makeText(this, R.string.auth_profile_saved, Toast.LENGTH_SHORT).show();
-            dialog.dismiss();
+            // Copie : l'utilisateur affiche ne change que si la base accepte la modification
+            User edited = new User(last, first, email, user.getPasswordHash());
+            edited.setId(user.getId());
+            DbExecutor.execute(() -> users.update(edited), updated -> {
+                if (isDestroyed()) {
+                    return;
+                }
+                if (!updated) {
+                    etEmail.setError(getString(R.string.auth_err_email_used));
+                    return;
+                }
+                user = edited;
+                SessionManager.setCurrentUser(edited);
+                showUser();   // actualisation de l'affichage
+                Toast.makeText(this, R.string.auth_profile_saved, Toast.LENGTH_SHORT).show();
+                dialog.dismiss();
+            });
         }));
         dialog.show();
     }
@@ -169,8 +184,7 @@ public class ProfileActivity extends AppCompatActivity {
                 .setTitle(R.string.auth_logout_title)
                 .setMessage(R.string.auth_logout_msg)
                 .setPositiveButton(R.string.auth_btn_logout, (d, w) -> {
-                    SessionManager.clear(this);
-                    FakeUsers.setCurrentUser(null);
+                    SessionManager.close(this);
                     Intent intent = new Intent(this, LoginActivity.class);
                     intent.putExtra(LoginActivity.EXTRA_EMAIL, user.getEmail());
                     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

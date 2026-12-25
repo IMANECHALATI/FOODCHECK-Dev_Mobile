@@ -16,8 +16,9 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.foodcheck.R;
-import com.example.foodcheck.data.FakeUsers;
+import com.example.foodcheck.data.DbExecutor;
 import com.example.foodcheck.data.SessionManager;
+import com.example.foodcheck.data.UserRepository;
 import com.example.foodcheck.model.User;
 import com.example.foodcheck.ui.common.ScreenHelper;
 import com.example.foodcheck.ui.home.HomeActivity;
@@ -38,10 +39,23 @@ public class SplashActivity extends AppCompatActivity {
 
     /** Diagramme d'activite : "Utilisateur connecte ?" Oui -> accueil, Non -> connexion. */
     private void goNext() {
-        User user = FakeUsers.findByEmail(SessionManager.getEmail(this));
+        int savedId = SessionManager.getSavedUserId(this);
+        if (savedId == SessionManager.NO_USER) {
+            openNext(null);
+            return;
+        }
+        UserRepository users = new UserRepository(this);
+        DbExecutor.execute(() -> users.findById(savedId), user -> {
+            if (!isDestroyed()) {
+                openNext(user);
+            }
+        });
+    }
+
+    private void openNext(User user) {
         Intent intent;
         if (user != null) {
-            FakeUsers.setCurrentUser(user);
+            SessionManager.open(this, user, true);
             intent = new Intent(this, HomeActivity.class);
             intent.putExtra("username", user.getFirstName());
         } else {
