@@ -4,7 +4,7 @@
     Fichier : activity_home.xml
     Description : Interface graphique - Accueil et choix de la methode de recherche
     Responsable(s) :
-    - Youssef [NOM]
+    - Youssef OUHAMMOU
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"
@@ -189,7 +189,15 @@
                 android:layout_marginBottom="10dp"
                 android:text="@string/home_label_last" />
 
-            <!-- Dernier produit analyse -->
+            <!-- Visible pendant la lecture de la base SQLite -->
+            <ProgressBar
+                android:id="@+id/progress_last"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="center_horizontal"
+                android:visibility="gone" />
+
+            <!-- Dernier produit analyse (cache jusqu'a la fin du chargement) -->
             <LinearLayout
                 android:id="@+id/card_last"
                 style="@style/FoodCheck.Card"
@@ -199,7 +207,8 @@
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
                 android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:visibility="gone">
 
                 <TextView
                     android:id="@+id/tv_last_letter"

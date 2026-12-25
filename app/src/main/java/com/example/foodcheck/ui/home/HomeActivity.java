@@ -3,7 +3,7 @@
  * Fichier : HomeActivity.java
  * Description : Accueil : choix de la methode de recherche et dernier produit
  * Responsable(s) :
- * - Youssef [NOM]
+ * - Youssef OUHAMMOU
  */
 package com.example.foodcheck.ui.home;
 
@@ -19,8 +19,10 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+
 import com.example.foodcheck.R;
-import com.example.foodcheck.data.FakeData;
+import com.example.foodcheck.data.DbExecutor;
+import com.example.foodcheck.data.ProductDAO;
 import com.example.foodcheck.model.Product;
 import com.example.foodcheck.ui.common.NutriScore;
 import com.example.foodcheck.ui.common.ScreenHelper;
@@ -30,6 +32,7 @@ import com.example.foodcheck.ui.product.ProductActivity;
 import com.example.foodcheck.ui.scanner.ManualSearchActivity;
 import com.example.foodcheck.ui.scanner.ScannerActivity;
 
+
 import java.util.List;
 
 public class HomeActivity extends AppCompatActivity {
@@ -37,6 +40,7 @@ public class HomeActivity extends AppCompatActivity {
     /** Cle de l'Intent envoyee par l'ecran de connexion ou le Splash. */
     public static final String EXTRA_USERNAME = "username";
 
+    private ProductDAO productDAO;
     private String username;
 
     @Override
@@ -46,6 +50,8 @@ public class HomeActivity extends AppCompatActivity {
         setContentView(R.layout.activity_home);
         ScreenHelper.setupScreen(this, R.string.title_home, false);
         ScreenHelper.setupBottomNav(this, R.id.nav_scan);
+
+        productDAO = new ProductDAO(this);
 
         // Donnee recue avec getStringExtra()
         username = getIntent().getStringExtra(EXTRA_USERNAME);
@@ -82,7 +88,7 @@ public class HomeActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        showLastProduct();   // l'historique a pu changer
+        loadLastProduct();   // l'historique a pu changer
     }
 
     private void showWelcome() {
@@ -90,10 +96,22 @@ public class HomeActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.tv_welcome)).setText(getString(R.string.home_welcome, name));
     }
 
-    private void showLastProduct() {
+    /** Lit l'historique dans un thread secondaire, puis affiche le dernier produit. */
+    private void loadLastProduct() {
+        View progress = findViewById(R.id.progress_last);
+        progress.setVisibility(View.VISIBLE);
+        DbExecutor.execute(() -> productDAO.getAll(), history -> {
+            if (isDestroyed()) {
+                return;   // ecran ferme pendant le chargement
+            }
+            progress.setVisibility(View.GONE);
+            showLastProduct(history);
+        });
+    }
+
+    private void showLastProduct(List<Product> history) {
         View card = findViewById(R.id.card_last);
         View empty = findViewById(R.id.tv_no_history);
-        List<Product> history = FakeData.getHistory();
 
         if (history.isEmpty()) {
             card.setVisibility(View.GONE);
