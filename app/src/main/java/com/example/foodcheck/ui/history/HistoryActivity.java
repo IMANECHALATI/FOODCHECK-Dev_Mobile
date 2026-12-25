@@ -1,9 +1,9 @@
 /*
  * Projet : FoodCheck
  * Fichier : HistoryActivity.java
- * Description : Historique : liste, recherche, PopupMenu, suppression et filtre par date
+ * Description : Historique : liste, recherche, PopupMenu, modification, suppression et filtre par date
  * Responsable(s) :
- * - Youssef [NOM]
+ * - Youssef OUHAMMOU
  */
 package com.example.foodcheck.ui.history;
 
@@ -27,7 +27,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.foodcheck.R;
 import com.example.foodcheck.adapter.ProductAdapter;
-import com.example.foodcheck.data.FakeData;
+import com.example.foodcheck.data.DbExecutor;
+import com.example.foodcheck.data.ProductDAO;
 import com.example.foodcheck.model.Product;
 import com.example.foodcheck.ui.common.ScreenHelper;
 import com.example.foodcheck.ui.product.ProductActivity;
@@ -40,10 +41,15 @@ import java.util.Locale;
 
 public class HistoryActivity extends AppCompatActivity {
 
+    /** Tout l'historique, tel que lu dans SQLite. */
+    private final List<Product> allProducts = new ArrayList<>();
     /** Elements affiches (resultat de la recherche et du filtre). */
     private final List<Product> displayed = new ArrayList<>();
     private ProductAdapter adapter;
+    private ProductDAO productDAO;
 
+    private ListView listView;
+    private View progressBar;
     private EditText etSearch;
     private TextView tvCount;
     private TextView tvFilterInfo;
@@ -60,8 +66,9 @@ public class HistoryActivity extends AppCompatActivity {
         etSearch = findViewById(R.id.et_search);
         tvCount = findViewById(R.id.tv_history_count);
         tvFilterInfo = findViewById(R.id.tv_filter_info);
-        ListView listView = findViewById(R.id.list_history);
-        listView.setEmptyView(findViewById(R.id.tv_history_empty));
+        progressBar = findViewById(R.id.progress_history);
+        listView = findViewById(R.id.list_history);
+        productDAO = new ProductDAO(this);
 
         adapter = new ProductAdapter(this, displayed, this::confirmDelete);
         listView.setAdapter(adapter);
@@ -69,7 +76,7 @@ public class HistoryActivity extends AppCompatActivity {
         // Selection d'un element : ouverture de sa fiche
         listView.setOnItemClickListener((parent, view, position, id) -> openProduct(displayed.get(position)));
 
-        // Appui long : PopupMenu (Voir / Partager / Supprimer)
+        // Appui long : PopupMenu (Voir / Modifier / Partager / Supprimer)
         listView.setOnItemLongClickListener((parent, view, position, id) -> {
             showPopup(view, displayed.get(position));
             return true;
@@ -91,16 +98,34 @@ public class HistoryActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        applyFilter();   // un produit a pu etre enregistre depuis la fiche produit
+        loadHistory();   // un produit a pu etre enregistre depuis la fiche produit
+    }
+
+    /** Lit l'historique dans un thread secondaire ; la ProgressBar est visible pendant ce temps. */
+    private void loadHistory() {
+        progressBar.setVisibility(View.VISIBLE);
+        DbExecutor.execute(() -> productDAO.getAll(), products -> {
+            if (isDestroyed()) {
+                return;   // ecran ferme pendant le chargement
+            }
+            progressBar.setVisibility(View.GONE);
+            allProducts.clear();
+            allProducts.addAll(products);
+            applyFilter();
+            // Apres le premier chargement seulement : evite d'afficher "Aucun produit" trop tot
+            if (listView.getEmptyView() == null) {
+                listView.setEmptyView(findViewById(R.id.tv_history_empty));
+            }
+        });
     }
 
     /** Recalcule la liste affichee puis actualise la ListView. */
     private void applyFilter() {
         String query = etSearch.getText().toString().trim().toLowerCase(Locale.FRANCE);
         displayed.clear();
-        for (Product p : FakeData.getHistory()) {
+        for (Product p : allProducts) {
             boolean matchText = query.isEmpty()
-                    || p.getName().toLowerCase(Locale.FRANCE).contains(query)
+                    || (p.getName() != null && p.getName().toLowerCase(Locale.FRANCE).contains(query))
                     || p.getBarcode().contains(query);
             if (matchText && matchDay(p.getScanDate())) {
                 displayed.add(p);
@@ -108,7 +133,7 @@ public class HistoryActivity extends AppCompatActivity {
         }
         adapter.notifyDataSetChanged();
 
-        tvCount.setText(getString(R.string.hist_count, displayed.size(), FakeData.getHistory().size()));
+        tvCount.setText(getString(R.string.hist_count, displayed.size(), allProducts.size()));
         if (filterDay == null) {
             tvFilterInfo.setVisibility(View.GONE);
         } else {
@@ -142,6 +167,9 @@ public class HistoryActivity extends AppCompatActivity {
             if (id == R.id.action_hist_view) {
                 openProduct(p);
                 return true;
+            } else if (id == R.id.action_hist_edit) {
+                showEditDialog(p);
+                return true;
             } else if (id == R.id.action_hist_share) {
                 Intent send = new Intent(Intent.ACTION_SEND);
                 send.setType("text/plain");
@@ -157,17 +185,68 @@ public class HistoryActivity extends AppCompatActivity {
         popup.show();
     }
 
+    /** Dialogue de modification : le code-barres, qui identifie le produit, ne change pas. */
+    private void showEditDialog(Product p) {
+        View form = getLayoutInflater().inflate(R.layout.dialog_edit_product, null);
+        EditText etName = form.findViewById(R.id.et_edit_name);
+        EditText etBrand = form.findViewById(R.id.et_edit_brand);
+        EditText etCategory = form.findViewById(R.id.et_edit_category);
+        etName.setText(p.getName());
+        etBrand.setText(p.getBrand());
+        etCategory.setText(p.getCategory());
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle(R.string.hist_edit_title)
+                .setView(form)
+                .setPositiveButton(R.string.hist_edit_save, null)
+                .setNegativeButton(R.string.hist_cancel, null)
+                .create();
+        dialog.show();
+
+        // Clic defini apres show() : le dialogue reste ouvert si la saisie est invalide
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String name = etName.getText().toString().trim();
+            if (name.isEmpty()) {
+                etName.setError(getString(R.string.hist_edit_name_required));
+                return;
+            }
+            p.setName(name);
+            p.setBrand(etBrand.getText().toString().trim());
+            p.setCategory(etCategory.getText().toString().trim());
+            dialog.dismiss();
+            updateProduct(p);
+        });
+    }
+
+    private void updateProduct(Product p) {
+        DbExecutor.execute(() -> productDAO.update(p), rows -> {
+            if (isDestroyed()) {
+                return;
+            }
+            if (rows > 0) {
+                Toast.makeText(this, R.string.hist_edited, Toast.LENGTH_SHORT).show();
+            }
+            loadHistory();
+        });
+    }
+
     private void confirmDelete(Product p) {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.hist_delete_title)
                 .setMessage(getString(R.string.hist_delete_msg, p.getName()))
-                .setPositiveButton(R.string.hist_confirm, (dialog, which) -> {
-                    FakeData.removeFromHistory(p);
-                    applyFilter();   // actualisation de l'affichage
-                    Toast.makeText(this, R.string.hist_deleted, Toast.LENGTH_SHORT).show();
-                })
+                .setPositiveButton(R.string.hist_confirm, (dialog, which) -> deleteProduct(p))
                 .setNegativeButton(R.string.hist_cancel, null)
                 .show();
+    }
+
+    private void deleteProduct(Product p) {
+        DbExecutor.execute(() -> productDAO.delete(p.getBarcode()), rows -> {
+            if (isDestroyed()) {
+                return;
+            }
+            Toast.makeText(this, R.string.hist_deleted, Toast.LENGTH_SHORT).show();
+            loadHistory();   // actualisation de l'affichage
+        });
     }
 
     private void pickFilterDate() {

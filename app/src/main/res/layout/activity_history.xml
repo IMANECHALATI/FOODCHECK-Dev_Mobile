@@ -4,7 +4,7 @@
     Fichier : activity_history.xml
     Description : Interface graphique - Historique des produits (maquette v2)
     Responsable(s) :
-    - Youssef [NOM]
+    - Youssef OUHAMMOU
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"
@@ -95,7 +95,16 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:text="@string/hist_empty"
-                android:textColor="@color/text_secondary" />
+                android:textColor="@color/text_secondary"
+                android:visibility="gone" />
+
+            <!-- Visible pendant la lecture de la base SQLite -->
+            <ProgressBar
+                android:id="@+id/progress_history"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:visibility="gone" />
         </FrameLayout>
 
         <TextView

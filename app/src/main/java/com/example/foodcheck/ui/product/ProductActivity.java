@@ -23,7 +23,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.example.foodcheck.R;
+import com.example.foodcheck.data.DbExecutor;
 import com.example.foodcheck.data.FakeData;
+import com.example.foodcheck.data.ProductDAO;
 import com.example.foodcheck.model.Product;
 import com.example.foodcheck.ui.common.NutriScore;
 import com.example.foodcheck.ui.common.ScreenHelper;
@@ -41,6 +43,7 @@ public class ProductActivity extends AppCompatActivity {
     private View layoutLoading;
     private View scrollContent;
     private View layoutNotFound;
+    private ProductDAO productDAO;
     private Product product;
     private String barcode;
     private boolean favorite;
@@ -52,6 +55,7 @@ public class ProductActivity extends AppCompatActivity {
         setContentView(R.layout.activity_product);
         ScreenHelper.setupScreen(this, R.string.title_product, true);
 
+        productDAO = new ProductDAO(this);
         layoutLoading = findViewById(R.id.layout_loading);
         scrollContent = findViewById(R.id.scroll_content);
         layoutNotFound = findViewById(R.id.layout_not_found);
@@ -76,9 +80,21 @@ public class ProductActivity extends AppCompatActivity {
         handler.postDelayed(this::loadProduct, 700);
     }
 
+    /** Cherche d'abord dans l'historique SQLite, puis dans la source de produits. */
     private void loadProduct() {
+        DbExecutor.execute(() -> {
+            Product saved = productDAO.findByBarcode(barcode);
+            return saved != null ? saved : FakeData.findByBarcode(barcode);   // Imane : ApiService ici
+        }, result -> {
+            if (!isDestroyed()) {
+                showResult(result);
+            }
+        });
+    }
+
+    private void showResult(Product result) {
         layoutLoading.setVisibility(View.GONE);
-        product = FakeData.findByBarcode(barcode);
+        product = result;
 
         if (product == null) {
             layoutNotFound.setVisibility(View.VISIBLE);
@@ -135,13 +151,17 @@ public class ProductActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
-    /** Diagramme d'activite : "Produit a enregistrer ? -> Enregistrer (SQLite au TP suivant)". */
+    /** Diagramme d'activite : "Produit a enregistrer ? -> Enregistrer dans SQLite". */
     private void saveToHistory() {
         if (product == null) {
             return;
         }
-        boolean added = FakeData.addToHistory(product);
-        Toast.makeText(this, added ? R.string.prod_saved : R.string.prod_already_saved, Toast.LENGTH_SHORT).show();
+        DbExecutor.execute(() -> productDAO.saveOrUpdate(product), added -> {
+            if (!isDestroyed()) {
+                Toast.makeText(this, added ? R.string.prod_saved : R.string.prod_already_saved,
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private void shareProduct() {
