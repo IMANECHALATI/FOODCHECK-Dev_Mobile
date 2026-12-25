@@ -10,7 +10,7 @@
     <string name="prod_nutriscore_unknown">Nutri-Score inconnu</string>
     <string name="prod_ingredients_label">Ingrédients</string>
     <string name="prod_allergens_declared">Allergènes déclarés : %1$s</string>
-    <string name="prod_allergens_none">aucun</string>
+    <string name="prod_allergens_none">non renseignés</string>
     <string name="prod_no_data">Information non disponible</string>
     <string name="prod_disclaimer">Données indicatives : vérifiez toujours l\'étiquette, surtout en cas d\'allergie.</string>
     <string name="prod_btn_nutrition">Voir l\'analyse nutritionnelle</string>
@@ -20,6 +20,10 @@
     <string name="prod_saved">Produit enregistré dans l\'historique</string>
     <string name="prod_already_saved">Déjà dans l\'historique : date mise à jour</string>
     <string name="prod_not_found">Produit introuvable pour le code %1$s</string>
+    <string name="prod_error_connection">Pas de connexion Internet. Vérifiez le Wi-Fi ou les données mobiles.</string>
+    <string name="prod_error_timeout">Open Food Facts met trop de temps à répondre.</string>
+    <string name="prod_error_server">Open Food Facts est indisponible pour le moment. Réessayez dans une minute.</string>
+    <string name="prod_btn_try_again">Réessayer</string>
     <string name="prod_menu_favorite">Favori</string>
     <string name="prod_menu_share">Partager</string>
     <string name="prod_favorite_on">Ajouté aux favoris</string>
