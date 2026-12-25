@@ -215,6 +215,16 @@
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
+            <!-- Visible seulement apres une erreur reseau -->
+            <Button
+                android:id="@+id/btn_try_again"
+                style="@style/FoodCheck.ButtonOutlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/prod_btn_try_again"
+                android:visibility="gone" />
+
             <Button
                 android:id="@+id/btn_retry"
                 style="@style/FoodCheck.Button"

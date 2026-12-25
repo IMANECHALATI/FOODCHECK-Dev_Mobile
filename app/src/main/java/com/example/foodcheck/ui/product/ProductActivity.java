@@ -9,12 +9,11 @@ package com.example.foodcheck.ui.product;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.text.TextUtils;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -23,8 +22,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.example.foodcheck.R;
+import com.example.foodcheck.api.ApiService;
 import com.example.foodcheck.data.DbExecutor;
-import com.example.foodcheck.data.FakeData;
 import com.example.foodcheck.data.ProductDAO;
 import com.example.foodcheck.model.Product;
 import com.example.foodcheck.ui.common.NutriScore;
@@ -37,8 +36,6 @@ public class ProductActivity extends AppCompatActivity {
     /** Cle de l'Intent utilisee par tous les ecrans qui ouvrent un produit. */
     public static final String EXTRA_BARCODE = "barcode";
     private static final String KEY_FAVORITE = "favorite";
-
-    private final Handler handler = new Handler(Looper.getMainLooper());
 
     private View layoutLoading;
     private View scrollContent;
@@ -69,27 +66,65 @@ public class ProductActivity extends AppCompatActivity {
 
         findViewById(R.id.btn_nutrition).setOnClickListener(v -> openNutrition());
         findViewById(R.id.btn_save_history).setOnClickListener(v -> saveToHistory());
+        findViewById(R.id.btn_try_again).setOnClickListener(v -> loadProduct());
         findViewById(R.id.btn_retry).setOnClickListener(v -> {
             startActivity(new Intent(this, ManualSearchActivity.class));
             finish();
         });
 
-        // "Rechercher le produit via Open Food Facts" : simule ici, vrai appel reseau au TP suivant
-        scrollContent.setVisibility(View.INVISIBLE);
-        layoutLoading.setVisibility(View.VISIBLE);
-        handler.postDelayed(this::loadProduct, 700);
+        loadProduct();
     }
 
-    /** Cherche d'abord dans l'historique SQLite, puis dans la source de produits. */
+    /** Cherche d'abord dans l'historique SQLite (marche sans Internet), puis dans Open Food Facts. */
     private void loadProduct() {
-        DbExecutor.execute(() -> {
-            Product saved = productDAO.findByBarcode(barcode);
-            return saved != null ? saved : FakeData.findByBarcode(barcode);   // Imane : ApiService ici
-        }, result -> {
-            if (!isDestroyed()) {
-                showResult(result);
+        scrollContent.setVisibility(View.INVISIBLE);
+        layoutNotFound.setVisibility(View.GONE);
+        layoutLoading.setVisibility(View.VISIBLE);   // ProgressBar pendant la recherche
+        if (TextUtils.isEmpty(barcode)) {
+            showResult(null);
+            return;
+        }
+        DbExecutor.execute(() -> productDAO.findByBarcode(barcode), saved -> {
+            if (isDestroyed()) {
+                return;   // ecran ferme pendant le chargement
+            }
+            if (saved != null) {
+                showResult(saved);
+            } else {
+                searchOnline();
             }
         });
+    }
+
+    private void searchOnline() {
+        ApiService.findProduct(barcode, new ApiService.ProductCallback() {
+            @Override
+            public void onSuccess(Product result) {
+                if (!isDestroyed()) {
+                    showResult(result);
+                }
+            }
+
+            @Override
+            public void onError(ApiService.Error error) {
+                if (!isDestroyed()) {
+                    showError(error);
+                }
+            }
+        });
+    }
+
+    private void showError(ApiService.Error error) {
+        int message;
+        switch (error) {
+            case NO_CONNECTION: message = R.string.prod_error_connection; break;
+            case TIMEOUT: message = R.string.prod_error_timeout; break;
+            default: message = R.string.prod_error_server; break;
+        }
+        layoutLoading.setVisibility(View.GONE);
+        layoutNotFound.setVisibility(View.VISIBLE);
+        ((TextView) findViewById(R.id.tv_not_found)).setText(message);
+        findViewById(R.id.btn_try_again).setVisibility(View.VISIBLE);
     }
 
     private void showResult(Product result) {
@@ -98,6 +133,7 @@ public class ProductActivity extends AppCompatActivity {
 
         if (product == null) {
             layoutNotFound.setVisibility(View.VISIBLE);
+            findViewById(R.id.btn_try_again).setVisibility(View.GONE);   // reessayer ne changerait rien
             TextView tvNotFound = findViewById(R.id.tv_not_found);
             tvNotFound.setText(getString(R.string.prod_not_found, barcode == null ? "-" : barcode));
             invalidateOptionsMenu();
@@ -112,6 +148,16 @@ public class ProductActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.tv_product_name)).setText(p.getName());
         ((TextView) findViewById(R.id.tv_product_brand)).setText(p.getBrand());
         ((TextView) findViewById(R.id.tv_product_barcode)).setText(getString(R.string.prod_barcode, p.getBarcode()));
+
+        if (!TextUtils.isEmpty(p.getImageUrl())) {
+            ApiService.loadImage(p.getImageUrl(), image -> {
+                if (!isDestroyed()) {
+                    ImageView view = findViewById(R.id.img_product);
+                    view.setScaleType(ImageView.ScaleType.FIT_CENTER);   // garde les proportions
+                    view.setImageBitmap(image);
+                }
+            });
+        }
 
         TextView tvCategory = findViewById(R.id.tv_product_category);
         if (TextUtils.isEmpty(p.getCategory())) {
@@ -219,9 +265,4 @@ public class ProductActivity extends AppCompatActivity {
         outState.putBoolean(KEY_FAVORITE, favorite);
     }
 
-    @Override
-    protected void onDestroy() {
-        handler.removeCallbacksAndMessages(null);
-        super.onDestroy();
-    }
 }

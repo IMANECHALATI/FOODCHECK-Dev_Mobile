@@ -7,12 +7,8 @@
     - Youssef OUHAMOU
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-
-    <!-- Douha : camera pour scanner. required="false" : la saisie manuelle marche sans camera -->
-    <uses-feature
-        android:name="android.hardware.camera.any"
-        android:required="false" />
-    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Imane : appels a l'API Open Food Facts -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
