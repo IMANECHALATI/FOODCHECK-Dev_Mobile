@@ -28,7 +28,6 @@
     <string name="auth_create_account">Créer un compte</string>
     <string name="auth_forgot">Mot de passe oublié ?</string>
     <string name="auth_forgot_msg">La réinitialisation par e-mail sera disponible dans une prochaine version. Contactez l\'administrateur de l\'application.</string>
-    <string name="auth_demo_account">Compte de test : salma@example.com / salma2026</string>
 
     <string name="auth_register_title">Créer votre compte</string>
     <string name="auth_register_subtitle">Pour sauvegarder vos scans et préférences.</string>

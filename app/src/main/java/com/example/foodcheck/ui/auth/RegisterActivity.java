@@ -10,6 +10,7 @@ package com.example.foodcheck.ui.auth;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
+import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
 
@@ -17,9 +18,8 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.foodcheck.R;
-import com.example.foodcheck.data.FakeUsers;
-import com.example.foodcheck.data.PasswordUtils;
-import com.example.foodcheck.model.User;
+import com.example.foodcheck.data.DbExecutor;
+import com.example.foodcheck.data.UserRepository;
 import com.example.foodcheck.ui.common.ScreenHelper;
 
 public class RegisterActivity extends AppCompatActivity {
@@ -31,6 +31,8 @@ public class RegisterActivity extends AppCompatActivity {
     private EditText etEmail;
     private EditText etPassword;
     private EditText etConfirm;
+    private View btnRegister;
+    private UserRepository users;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,7 +47,10 @@ public class RegisterActivity extends AppCompatActivity {
         etPassword = findViewById(R.id.et_password);
         etConfirm = findViewById(R.id.et_confirm);
 
-        findViewById(R.id.btn_register).setOnClickListener(v -> attemptRegister());
+        btnRegister = findViewById(R.id.btn_register);
+        users = new UserRepository(this);
+
+        btnRegister.setOnClickListener(v -> attemptRegister());
         findViewById(R.id.tv_go_login).setOnClickListener(v -> finish());
     }
 
@@ -60,11 +65,25 @@ public class RegisterActivity extends AppCompatActivity {
         if (firstName.isEmpty()) { showError(etFirstName, R.string.auth_err_required); return; }
         if (email.isEmpty()) { showError(etEmail, R.string.auth_err_required); return; }
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) { showError(etEmail, R.string.auth_err_email); return; }
-        if (FakeUsers.emailExists(email)) { showError(etEmail, R.string.auth_err_email_used); return; }
         if (password.length() < MIN_PASSWORD) { showError(etPassword, R.string.auth_err_password); return; }
         if (!password.equals(confirm)) { showError(etConfirm, R.string.auth_err_confirm); return; }
 
-        FakeUsers.register(new User(lastName, firstName, email, PasswordUtils.hash(password)));
+        // Hachage et ecriture dans la base : dans un thread secondaire
+        btnRegister.setEnabled(false);
+        DbExecutor.execute(() -> users.register(lastName, firstName, email, password), created -> {
+            if (isDestroyed()) {
+                return;
+            }
+            btnRegister.setEnabled(true);
+            if (created) {
+                openLogin(email);
+            } else {
+                showError(etEmail, R.string.auth_err_email_used);
+            }
+        });
+    }
+
+    private void openLogin(String email) {
         Toast.makeText(this, R.string.auth_register_ok, Toast.LENGTH_LONG).show();
 
         // Retour a la connexion avec l'email pre-rempli

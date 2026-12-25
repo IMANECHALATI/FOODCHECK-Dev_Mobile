@@ -10,6 +10,7 @@ package com.example.foodcheck.ui.auth;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
+import android.view.View;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -19,8 +20,9 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.foodcheck.R;
-import com.example.foodcheck.data.FakeUsers;
+import com.example.foodcheck.data.DbExecutor;
 import com.example.foodcheck.data.SessionManager;
+import com.example.foodcheck.data.UserRepository;
 import com.example.foodcheck.model.User;
 import com.example.foodcheck.ui.common.ScreenHelper;
 import com.example.foodcheck.ui.home.HomeActivity;
@@ -33,6 +35,8 @@ public class LoginActivity extends AppCompatActivity {
     private EditText etEmail;
     private EditText etPassword;
     private CheckBox cbRemember;
+    private View btnLogin;
+    private UserRepository users;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,13 +48,15 @@ public class LoginActivity extends AppCompatActivity {
         etEmail = findViewById(R.id.et_email);
         etPassword = findViewById(R.id.et_password);
         cbRemember = findViewById(R.id.cb_remember);
+        btnLogin = findViewById(R.id.btn_login);
+        users = new UserRepository(this);
 
         String email = getIntent().getStringExtra(EXTRA_EMAIL);
         if (email != null) {
             etEmail.setText(email);
         }
 
-        findViewById(R.id.btn_login).setOnClickListener(v -> attemptLogin());
+        btnLogin.setOnClickListener(v -> attemptLogin());
         findViewById(R.id.tv_go_register).setOnClickListener(v ->
                 startActivity(new Intent(this, RegisterActivity.class)));
         findViewById(R.id.tv_forgot).setOnClickListener(v ->
@@ -93,18 +99,23 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        User user = FakeUsers.authenticate(email, password);
-        if (user == null) {
-            Toast.makeText(this, R.string.auth_err_login, Toast.LENGTH_LONG).show();
-            return;
-        }
+        // Lecture de la base et hachage : dans un thread secondaire
+        btnLogin.setEnabled(false);
+        DbExecutor.execute(() -> users.authenticate(email, password), user -> {
+            if (isDestroyed()) {
+                return;
+            }
+            btnLogin.setEnabled(true);
+            if (user == null) {
+                Toast.makeText(this, R.string.auth_err_login, Toast.LENGTH_LONG).show();
+            } else {
+                openHome(user);
+            }
+        });
+    }
 
-        FakeUsers.setCurrentUser(user);
-        if (cbRemember.isChecked()) {
-            SessionManager.save(this, user.getEmail());
-        } else {
-            SessionManager.clear(this);
-        }
+    private void openHome(User user) {
+        SessionManager.open(this, user, cbRemember.isChecked());
 
         // Transmission d'une donnee a l'accueil avec putExtra()
         Intent intent = new Intent(this, HomeActivity.class);

@@ -23,7 +23,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.foodcheck.R;
 import com.example.foodcheck.data.DbExecutor;
 import com.example.foodcheck.data.ProductDAO;
+import com.example.foodcheck.data.SessionManager;
 import com.example.foodcheck.model.Product;
+import com.example.foodcheck.model.User;
 import com.example.foodcheck.ui.common.NutriScore;
 import com.example.foodcheck.ui.common.ScreenHelper;
 import com.example.foodcheck.ui.nutrition.AlertsActivity;
@@ -88,6 +90,11 @@ public class HomeActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        User user = SessionManager.getCurrentUser();
+        if (user != null) {   // le prenom a pu changer dans le profil
+            username = user.getFirstName();
+            showWelcome();
+        }
         loadLastProduct();   // l'historique a pu changer
     }
 
