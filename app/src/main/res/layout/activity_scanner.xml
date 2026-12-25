@@ -4,9 +4,10 @@
     Fichier : activity_scanner.xml
     Description : Interface graphique - Scanner un produit (maquette v2)
     Responsable(s) :
-    - Douha [NOM]
+    - Douha EL HANBALI
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -23,7 +24,7 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Apercu camera (simule au TP1, CameraX + ML Kit au TP suivant) -->
+        <!-- Apercu camera (CameraX) -->
         <FrameLayout
             android:id="@+id/camera_box"
             android:layout_width="match_parent"
@@ -33,6 +34,14 @@
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground">
+
+            <!-- "compatible" (TextureView) : permet les coins arrondis -->
+            <androidx.camera.view.PreviewView
+                android:id="@+id/preview_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="invisible"
+                app:implementationMode="compatible" />
 
             <TextView
                 android:id="@+id/tv_camera_hint"
@@ -52,7 +61,9 @@
                 android:scaleType="fitXY"
                 android:src="@drawable/scan_corners" />
 
+            <!-- Illustration affichee tant que la camera est arretee -->
             <ImageView
+                android:id="@+id/iv_barcode_demo"
                 android:layout_width="150dp"
                 android:layout_height="70dp"
                 android:layout_gravity="center"

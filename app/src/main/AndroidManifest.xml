@@ -1,33 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+
 <!--
     Projet : FoodCheck
     Fichier : AndroidManifest.xml
-    Description : Declaration des 12 activites de l'application
-    Responsable(s) :
-    - Youssef OUHAMOU
- -->
+    Description : Déclaration des activités et permissions
+-->
+
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:allowBackup="true" android:name=".FoodCheckApp" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:theme="@style/Theme.FoodCheck">
-        <activity android:name=".ui.home.HomeActivity" android:exported="false"/>
-        <!--  Salma : l'application demarre sur SplashActivity  -->
-        <activity android:name=".ui.auth.SplashActivity" android:exported="true">
+
+    <!-- Imane : appels à l'API Open Food Facts -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:name=".FoodCheckApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.FoodCheck">
+
+        <!-- Youssef : Accueil -->
+        <activity
+            android:name=".ui.home.HomeActivity"
+            android:exported="false" />
+
+        <!-- Salma : Démarrage et authentification -->
+        <activity
+            android:name=".ui.auth.SplashActivity"
+            android:exported="true">
+
             <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
         </activity>
-        <activity android:name=".ui.auth.LoginActivity" android:exported="false"/>
-        <activity android:name=".ui.auth.RegisterActivity" android:exported="false"/>
-        <activity android:name=".ui.auth.ProfileActivity" android:exported="false"/>
-        <!--  Douha  -->
-        <activity android:name=".ui.scanner.ScannerActivity" android:exported="false"/>
-        <activity android:name=".ui.scanner.ManualSearchActivity" android:exported="false"/>
-        <!--  Imane  -->
-        <activity android:name=".ui.product.ProductActivity" android:exported="false"/>
-        <!--  Hiba  -->
-        <activity android:name=".ui.nutrition.NutritionActivity" android:exported="false"/>
-        <activity android:name=".ui.nutrition.AllergenSettingsActivity" android:exported="false"/>
-        <activity android:name=".ui.nutrition.AlertsActivity" android:exported="false"/>
-        <!--  Youssef  -->
-        <activity android:name=".ui.history.HistoryActivity" android:exported="false"/>
+
+        <activity
+            android:name=".ui.auth.LoginActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.auth.RegisterActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.auth.ProfileActivity"
+            android:exported="false" />
+
+        <!-- Douha : Scanner -->
+        <activity
+            android:name=".ui.scanner.ScannerActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.scanner.ManualSearchActivity"
+            android:exported="false" />
+
+        <!-- Imane : Produit et API -->
+        <activity
+            android:name=".ui.product.ProductActivity"
+            android:exported="false" />
+
+        <!-- Hiba : Nutrition et allergènes -->
+        <activity
+            android:name=".ui.nutrition.NutritionActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.nutrition.AllergenSettingsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.nutrition.AlertsActivity"
+            android:exported="false" />
+
+        <!-- Youssef : Historique -->
+        <activity
+            android:name=".ui.history.HistoryActivity"
+            android:exported="false" />
+
     </application>
+
 </manifest>
