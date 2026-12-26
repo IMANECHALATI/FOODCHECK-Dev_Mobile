@@ -29,7 +29,7 @@
     <string name="nut_alert_contains">Ce produit contient : %1$s</string>
     <string name="nut_alert_dialog">%1$s contient un allergène que vous souhaitez éviter : %2$s.\n\nVérifiez toujours l\'étiquette du produit.</string>
     <string name="nut_no_prefs">Vous n\'avez sélectionné aucun allergène à éviter. Ajoutez-en dans vos paramètres.</string>
-    <string name="nut_no_allergen_data">✓ Aucun allergène déclaré pour ce produit.\nAttention : l\'absence d\'information ne garantit pas l\'absence d\'allergène.</string>
+    <string name="nut_no_allergen_data">Allergènes non renseignés pour ce produit.\nAttention : l\'absence d\'information ne garantit pas l\'absence d\'allergène.</string>
     <string name="nut_no_match">✓ Aucun de vos allergènes n\'est déclaré pour ce produit.</string>
 
     <string name="nut_label_per_100g">Valeurs pour 100 g</string>
@@ -78,4 +78,14 @@
     <string name="nut_delete_alert">Supprimer cette alerte ?</string>
     <string name="nut_delete">Supprimer</string>
     <string name="nut_cancel">Annuler</string>
+
+    <string name="nut_icon_energy">⚡</string>
+    <string name="nut_icon_fat">💧</string>
+    <string name="nut_icon_saturated">🧈</string>
+    <string name="nut_icon_sugars">🍬</string>
+    <string name="nut_icon_salt">🧂</string>
+    <string name="nut_icon_proteins">💪</string>
+    <string name="nut_error_title">Analyse impossible</string>
+    <string name="nut_retry">Réessayer</string>
+    <string name="nut_close">Fermer</string>
 </resources>
