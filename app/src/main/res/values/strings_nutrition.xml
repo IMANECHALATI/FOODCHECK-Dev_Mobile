@@ -88,4 +88,8 @@
     <string name="nut_error_title">Analyse impossible</string>
     <string name="nut_retry">Réessayer</string>
     <string name="nut_close">Fermer</string>
+
+    <string name="nut_channel_alerts">Alertes allergènes</string>
+    <string name="nut_notif_text">%1$s contient : %2$s. Vérifiez l\'étiquette.</string>
+    <string name="nut_notif_denied">Notifications bloquées. Autorisez-les dans les paramètres du téléphone.</string>
 </resources>

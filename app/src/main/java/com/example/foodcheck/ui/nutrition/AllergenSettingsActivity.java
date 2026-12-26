@@ -7,6 +7,7 @@
  */
 package com.example.foodcheck.ui.nutrition;
 
+import android.Manifest;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.CheckBox;
@@ -15,6 +16,8 @@ import android.widget.RadioGroup;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.foodcheck.R;
@@ -26,6 +29,10 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class AllergenSettingsActivity extends AppCompatActivity {
+
+    /** Demande Android de permission pour les notifications. */
+    private final ActivityResultLauncher<String> notificationPermission = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(), this::onPermissionResult);
 
     /** Une CheckBox par allergene : cle -> case. */
     private final Map<String, CheckBox> boxes = new LinkedHashMap<>();
@@ -54,12 +61,24 @@ public class AllergenSettingsActivity extends AppCompatActivity {
 
         swNotifications = findViewById(R.id.sw_notifications);
         swNotifications.setChecked(AllergenPrefs.isNotificationsEnabled());
+        swNotifications.setOnCheckedChangeListener((button, checked) -> {
+            if (checked && NotificationHelper.needsPermission(this)) {
+                notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+            }
+        });
 
         // Rappel quotidien : pas encore disponible
         findViewById(R.id.tv_reminder_time).setVisibility(View.GONE);
         findViewById(R.id.btn_pick_time).setVisibility(View.GONE);
 
         findViewById(R.id.btn_save_prefs).setOnClickListener(v -> save());
+    }
+
+    private void onPermissionResult(boolean granted) {
+        if (!granted) {
+            swNotifications.setChecked(false);
+            Toast.makeText(this, R.string.nut_notif_denied, Toast.LENGTH_LONG).show();
+        }
     }
 
     private void save() {
