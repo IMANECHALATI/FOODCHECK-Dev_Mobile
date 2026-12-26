@@ -8,11 +8,13 @@
 package com.example.foodcheck.ui.nutrition;
 
 import android.Manifest;
+import android.app.TimePickerDialog;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.LinearLayout;
 import android.widget.RadioGroup;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -26,6 +28,7 @@ import com.example.foodcheck.ui.common.ScreenHelper;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 
 import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.Map;
 
 public class AllergenSettingsActivity extends AppCompatActivity {
@@ -38,6 +41,8 @@ public class AllergenSettingsActivity extends AppCompatActivity {
     private final Map<String, CheckBox> boxes = new LinkedHashMap<>();
     private RadioGroup rgMode;
     private SwitchMaterial swNotifications;
+    private int hour;      // heure du rappel quotidien
+    private int minute;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,11 +72,25 @@ public class AllergenSettingsActivity extends AppCompatActivity {
             }
         });
 
-        // Rappel quotidien : pas encore disponible
-        findViewById(R.id.tv_reminder_time).setVisibility(View.GONE);
-        findViewById(R.id.btn_pick_time).setVisibility(View.GONE);
+        hour = ReminderReceiver.getHour(this);
+        minute = ReminderReceiver.getMinute(this);
+        showReminderTime();
+        findViewById(R.id.btn_pick_time).setOnClickListener(v -> pickTime());
 
         findViewById(R.id.btn_save_prefs).setOnClickListener(v -> save());
+    }
+
+    private void pickTime() {
+        new TimePickerDialog(this, (view, h, m) -> {
+            hour = h;
+            minute = m;
+            showReminderTime();
+        }, hour, minute, true).show();
+    }
+
+    private void showReminderTime() {
+        String time = String.format(Locale.FRANCE, "%02d:%02d", hour, minute);
+        ((TextView) findViewById(R.id.tv_reminder_time)).setText(getString(R.string.nut_reminder_time, time));
     }
 
     private void onPermissionResult(boolean granted) {
@@ -87,6 +106,7 @@ public class AllergenSettingsActivity extends AppCompatActivity {
         }
         AllergenPrefs.setShowDialog(rgMode.getCheckedRadioButtonId() == R.id.rb_mode_dialog);
         AllergenPrefs.setNotificationsEnabled(swNotifications.isChecked());
+        ReminderReceiver.setTime(this, hour, minute);
 
         Toast.makeText(this, getString(R.string.nut_prefs_saved, AllergenPrefs.getSelected().size()),
                 Toast.LENGTH_SHORT).show();

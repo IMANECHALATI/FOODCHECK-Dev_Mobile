@@ -12,6 +12,7 @@ import android.content.SharedPreferences;
 
 import com.example.foodcheck.R;
 import com.example.foodcheck.model.User;
+import com.example.foodcheck.ui.nutrition.ReminderReceiver;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -132,6 +133,7 @@ public final class AllergenPrefs {
 
     public static void setNotificationsEnabled(boolean enabled) {
         prefs().edit().putBoolean(KEY_NOTIFICATIONS, enabled).apply();
+        ReminderReceiver.setEnabled(app, enabled);   // le rappel suit ce reglage
     }
 
     /** true : boite de dialogue + bandeau ; false : bandeau seulement. */

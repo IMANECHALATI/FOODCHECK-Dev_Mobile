@@ -92,4 +92,8 @@
     <string name="nut_channel_alerts">Alertes allergènes</string>
     <string name="nut_notif_text">%1$s contient : %2$s. Vérifiez l\'étiquette.</string>
     <string name="nut_notif_denied">Notifications bloquées. Autorisez-les dans les paramètres du téléphone.</string>
+
+    <string name="nut_channel_reminder">Rappel quotidien</string>
+    <string name="nut_reminder_title">FoodCheck</string>
+    <string name="nut_reminder_text">Un nouveau produit aujourd\'hui ? Scannez-le pour vérifier ses allergènes.</string>
 </resources>

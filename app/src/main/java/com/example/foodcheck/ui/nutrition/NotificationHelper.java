@@ -25,6 +25,7 @@ import com.example.foodcheck.R;
 import com.example.foodcheck.data.AllergenAnalyzer;
 import com.example.foodcheck.data.AllergenPrefs;
 import com.example.foodcheck.model.Product;
+import com.example.foodcheck.ui.auth.SplashActivity;
 import com.example.foodcheck.ui.product.ProductActivity;
 
 import java.util.List;
@@ -32,6 +33,8 @@ import java.util.List;
 public final class NotificationHelper {
 
     private static final String CHANNEL_ALERTS = "allergen_alerts";
+    private static final String CHANNEL_REMINDER = "daily_reminder";
+    private static final int REMINDER_ID = 1;
 
     private NotificationHelper() { }
 
@@ -58,6 +61,14 @@ public final class NotificationHelper {
         // Un numero par produit : un nouveau scan du meme produit remplace sa notification
         show(context, CHANNEL_ALERTS, product.getBarcode().hashCode(),
                 context.getString(R.string.nut_alert_title), text, intent);
+    }
+
+    /** Rappel quotidien, envoye par ReminderReceiver. */
+    public static void notifyReminder(Context context) {
+        createChannel(context, CHANNEL_REMINDER, R.string.nut_channel_reminder,
+                NotificationManager.IMPORTANCE_DEFAULT);
+        show(context, CHANNEL_REMINDER, REMINDER_ID, context.getString(R.string.nut_reminder_title),
+                context.getString(R.string.nut_reminder_text), new Intent(context, SplashActivity.class));
     }
 
     /** Obligatoire depuis Android 8 ; sans effet si le canal existe deja. */
