@@ -28,6 +28,7 @@ import com.example.foodcheck.data.ProductDAO;
 import com.example.foodcheck.model.Product;
 import com.example.foodcheck.ui.common.NutriScore;
 import com.example.foodcheck.ui.common.ScreenHelper;
+import com.example.foodcheck.ui.nutrition.NotificationHelper;
 import com.example.foodcheck.ui.nutrition.NutritionActivity;
 import com.example.foodcheck.ui.scanner.ManualSearchActivity;
 
@@ -102,6 +103,7 @@ public class ProductActivity extends AppCompatActivity {
             public void onSuccess(Product result) {
                 if (!isDestroyed()) {
                     showResult(result);
+                    NotificationHelper.notifyAllergens(ProductActivity.this, result);   // Hiba
                 }
             }
 

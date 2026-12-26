@@ -1,6 +1,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/white" android:orientation="vertical">
     <include layout="@layout/toolbar_main"/>
-    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:background="@color/background">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:background="@color/background">
+    <ScrollView android:id="@+id/scroll_nutrition" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="invisible">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
             <TextView android:id="@+id/tv_nut_product" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:textColor="@color/text_primary" android:textSize="17sp" android:textStyle="bold"/>
             <!--  Bandeau "Allergene detecte"  -->
@@ -42,4 +43,7 @@
             <Button android:id="@+id/btn_edit_allergens" style="@style/FoodCheck.ButtonOutlined" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="@string/nut_btn_edit_allergens"/>
         </LinearLayout>
     </ScrollView>
+    <!--  ProgressBar pendant la recherche du produit  -->
+    <include layout="@layout/layout_loading"/>
+    </FrameLayout>
 </LinearLayout>

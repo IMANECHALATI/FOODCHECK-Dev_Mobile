@@ -11,6 +11,17 @@
     <!-- Imane : appels à l'API Open Food Facts -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Douha : caméra pour scanner. required="false" : la saisie manuelle marche sans caméra -->
+    <uses-feature
+        android:name="android.hardware.camera.any"
+        android:required="false" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Hiba : notifications (demandée à l'utilisateur à partir d'Android 13) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Hiba : remettre le rappel quotidien après un redémarrage du téléphone -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <application
         android:name=".FoodCheckApp"
         android:allowBackup="true"
@@ -75,6 +86,15 @@
         <activity
             android:name=".ui.nutrition.AlertsActivity"
             android:exported="false" />
+
+        <!-- Hiba : rappel quotidien -->
+        <receiver
+            android:name=".ui.nutrition.ReminderReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
         <!-- Youssef : Historique -->
         <activity

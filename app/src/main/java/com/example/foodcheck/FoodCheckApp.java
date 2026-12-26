@@ -15,6 +15,7 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.example.foodcheck.data.AllergenPrefs;
 import com.example.foodcheck.data.SessionManager;
 import com.example.foodcheck.ui.auth.LoginActivity;
 import com.example.foodcheck.ui.auth.RegisterActivity;
@@ -26,6 +27,7 @@ public class FoodCheckApp extends Application implements Application.ActivityLif
     @Override
     public void onCreate() {
         super.onCreate();
+        AllergenPrefs.init(this);
         registerActivityLifecycleCallbacks(this);
     }
 

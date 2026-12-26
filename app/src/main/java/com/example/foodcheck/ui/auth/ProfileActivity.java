@@ -7,6 +7,7 @@
  */
 package com.example.foodcheck.ui.auth;
 
+import android.Manifest;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
@@ -17,6 +18,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
@@ -30,10 +33,15 @@ import com.example.foodcheck.model.User;
 import com.example.foodcheck.ui.common.ScreenHelper;
 import com.example.foodcheck.ui.history.HistoryActivity;
 import com.example.foodcheck.ui.nutrition.AllergenSettingsActivity;
+import com.example.foodcheck.ui.nutrition.NotificationHelper;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 
 public class ProfileActivity extends AppCompatActivity {
+
+    /** Demande Android de permission pour les notifications. */
+    private final ActivityResultLauncher<String> notificationPermission = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(), this::onPermissionResult);
 
     private User user;
     private UserRepository users;
@@ -111,9 +119,25 @@ public class ProfileActivity extends AppCompatActivity {
         chip.setText(chip.isChecked() ? getString(R.string.auth_chip_checked, label) : label);
     }
 
-    // ----- Notifications (vraies notifications Android au TP suivant) -----
+    // ----- Notifications (permission demandee a partir d'Android 13) -----
     private void toggleNotifications() {
         boolean enabled = !AllergenPrefs.isNotificationsEnabled();
+        if (enabled && NotificationHelper.needsPermission(this)) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+        } else {
+            setNotifications(enabled);
+        }
+    }
+
+    private void onPermissionResult(boolean granted) {
+        if (granted) {
+            setNotifications(true);
+        } else {
+            Toast.makeText(this, R.string.nut_notif_denied, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void setNotifications(boolean enabled) {
         AllergenPrefs.setNotificationsEnabled(enabled);
         updateNotificationButton();
         Toast.makeText(this, enabled ? R.string.auth_notif_on_toast : R.string.auth_notif_off_toast,
