@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : FoodCheck
+    Fichier : anim_home_garden.xml
+    Description : Illustration animee : le trait de scan parcourt le code-barres
+    Responsable(s) :
+    - Youssef OUHAMMOU
+-->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_home_garden">
+    <target
+        android:name="laser"
+        android:animation="@animator/home_laser" />
+</animated-vector>

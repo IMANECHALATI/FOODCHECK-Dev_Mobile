@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : FoodCheck
+    Fichier : bg_home_printer.xml
+    Description : Forme : zone menthe d'ou sort le ticket
+    Responsable(s) :
+    - Youssef OUHAMMOU
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/home_mint" />
+    <corners android:radius="24dp" />
+</shape>

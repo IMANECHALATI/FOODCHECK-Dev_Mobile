@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : FoodCheck
+    Fichier : colors_home.xml
+    Description : Palette de l'ecran d'accueil (colors.xml, commun a l'equipe, reste inchange)
+    Responsable(s) :
+    - Youssef OUHAMMOU
+-->
+<resources>
+    <!-- Identite verte -->
+    <color name="home_green">#FF1B6B44</color>
+    <color name="home_green_light">#FF268757</color>
+    <color name="home_mint">#FFE4F2EA</color>
+    <color name="home_mint_border">#FFCFE5D8</color>
+    <color name="home_on_green_soft">#FFDDF0E5</color>
+
+    <!-- Surfaces et textes -->
+    <color name="home_background">#FFF7F9F8</color>
+    <color name="home_surface">#FFFFFFFF</color>
+    <color name="home_text">#FF17241D</color>
+    <color name="home_text_soft">#FF5C6B63</color>
+
+    <!-- Alertes -->
+    <color name="home_alert">#FFB45309</color>
+    <color name="home_alert_soft">#FFFDF0DC</color>
+
+    <!-- Illustration "le code-barres qui pousse" -->
+    <color name="home_tomato">#FFE8573F</color>
+    <color name="home_carrot">#FFF39237</color>
+    <color name="home_lemon">#FFF7D154</color>
+    <color name="home_leaf">#FF8FD19E</color>
+    <color name="home_leaf_dark">#FF5DB27A</color>
+    <color name="home_aubergine">#FFA678D8</color>
+    <color name="home_slot">#FF124A2F</color>
+</resources>

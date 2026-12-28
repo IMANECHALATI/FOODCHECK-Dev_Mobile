@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : FoodCheck
+    Fichier : home_laser.xml
+    Description : Animation : va-et-vient du trait de scan
+    Responsable(s) :
+    - Youssef OUHAMMOU
+-->
+<objectAnimator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="2600"
+    android:interpolator="@android:interpolator/accelerate_decelerate"
+    android:propertyName="translateY"
+    android:repeatCount="infinite"
+    android:repeatMode="reverse"
+    android:valueFrom="0"
+    android:valueTo="146"
+    android:valueType="floatType" />

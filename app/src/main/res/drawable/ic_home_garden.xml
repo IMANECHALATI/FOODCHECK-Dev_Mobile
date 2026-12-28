@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : FoodCheck
+    Fichier : ic_home_garden.xml
+    Description : Illustration : un code-barres dont les barres deviennent des aliments
+    Responsable(s) :
+    - Youssef OUHAMMOU
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="320dp"
+    android:height="172dp"
+    android:viewportWidth="320"
+    android:viewportHeight="172">
+
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M18,108h3V164h-3zM24,122h5V164h-5zM48,113h3V164h-3zM54,127h6V164h-6zM64,118h3V164h-3zM70,109h5V164h-5zM92,123h3V164h-3zM98,114h7V164h-7zM109,128h3V164h-3zM115,119h4V164h-4zM139,110h3V164h-3zM145,124h6V164h-6zM155,115h3V164h-3zM161,129h4V164h-4zM181,120h7V164h-7zM191,111h3V164h-3zM197,125h5V164h-5zM221,116h3V164h-3zM227,130h6V164h-6zM237,121h3V164h-3zM263,112h3V164h-3zM269,126h6V164h-6zM281,117h3V164h-3zM305,108h3V164h-3z" />
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M32.0,62h8V164h-8zM79.5,78h5V164h-5zM123.0,60h10V164h-10zM170.0,62h4V164h-4zM209.0,76h6V164h-6zM245.0,58h8V164h-8zM294.0,50h4V164h-4z" />
+    <path
+        android:fillColor="@color/home_tomato"
+        android:pathData="M36,30c10,-5 21,2 21,14c0,12 -9,20 -21,20s-21,-8 -21,-20c0,-12 11,-19 21,-14z" />
+    <path
+        android:fillColor="@color/home_leaf"
+        android:pathData="M36,31l-11,-5l8,0l2,-8h3l2,8l8,0l-11,5l-1,7z" />
+    <path
+        android:strokeColor="@color/home_leaf"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M82,34V14 M82,34L72,18 M82,34L92,18" />
+    <path
+        android:fillColor="@color/home_carrot"
+        android:pathData="M70,38c0,-7 24,-7 24,0c0,16 -6,34 -9.5,46h-5C76,72 70,54 70,38z" />
+    <path
+        android:strokeColor="#80FFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M73,46h7 M85,56h6 M76,64h6" />
+    <path
+        android:fillColor="@color/home_leaf_dark"
+        android:pathData="M103,48a12,12 0,1 0,24 0a12,12 0,1 0,-24 0zM129,48a12,12 0,1 0,24 0a12,12 0,1 0,-24 0zM116,54a12,12 0,1 0,24 0a12,12 0,1 0,-24 0z" />
+    <path
+        android:fillColor="@color/home_leaf"
+        android:pathData="M108,35a13,13 0,1 0,26 0a13,13 0,1 0,-26 0zM124,36a12,12 0,1 0,24 0a12,12 0,1 0,-24 0z" />
+    <path
+        android:fillColor="@color/home_lemon"
+        android:pathData="M172,18c3,0 4,3 6,5c8,4 11,12 11,19s-4,14 -11,18c-2,1 -3,4 -6,4s-4,-3 -6,-4c-7,-4 -11,-11 -11,-18s3,-15 11,-19c2,-2 3,-5 6,-5z" />
+    <path
+        android:strokeColor="#99FFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M163,36c1,-4 3,-6 6,-8" />
+    <path
+        android:fillColor="@color/home_aubergine"
+        android:pathData="M212,34c9,0 11,9 12,18c2,14 -2,28 -12,28s-14,-14 -12,-28c1,-9 3,-18 12,-18z" />
+    <path
+        android:fillColor="@color/home_leaf"
+        android:pathData="M212,22c2,0 2.5,4 3,8c6,1 9,5 10,11l-8,-4l-5,6l-5,-6l-8,4c1,-6 4,-10 10,-11c0.5,-4 1,-8 3,-8z" />
+    <path
+        android:fillColor="@color/home_tomato"
+        android:pathData="M229,58c0,-17 8,-28 20,-28s20,11 20,28c0,4 -40,4 -40,0z" />
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M237.5,47a3.5,3.5 0,1 0,7.0 0a3.5,3.5 0,1 0,-7.0 0zM248.8,38a3.2,3.2 0,1 0,6.4 0a3.2,3.2 0,1 0,-6.4 0zM256.8,50a3.2,3.2 0,1 0,6.4 0a3.2,3.2 0,1 0,-6.4 0z" />
+    <path
+        android:fillColor="@color/home_leaf"
+        android:pathData="M296,58C282,58 275,48 275,36C289,36 296,45 296,58z" />
+    <path
+        android:fillColor="@color/home_leaf_dark"
+        android:pathData="M296,48C296,33 302,23 315,22C316,37 309,48 296,48z" />
+
+    <!-- Trait du scanner, anime par anim_home_garden.xml -->
+    <group
+        android:name="laser"
+        android:translateY="78">
+        <path android:pathData="M4,0h312v26h-312z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endX="0"
+                    android:endY="26"
+                    android:startX="0"
+                    android:startY="0"
+                    android:type="linear">
+                    <item
+                        android:color="#00F7D154"
+                        android:offset="0" />
+                    <item
+                        android:color="#66F7D154"
+                        android:offset="0.5" />
+                    <item
+                        android:color="#00F7D154"
+                        android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path
+            android:fillColor="@color/home_lemon"
+            android:pathData="M2,11.5h316v3h-316z" />
+    </group>
+</vector>

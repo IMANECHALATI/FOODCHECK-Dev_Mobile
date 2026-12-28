@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : FoodCheck
+    Fichier : home_nav_icon.xml
+    Description : Couleur des icones de la barre de navigation (actif / inactif)
+    Responsable(s) :
+    - Youssef OUHAMMOU
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/home_slot" android:state_checked="true" />
+    <item android:color="@color/home_on_green_soft" />
+</selector>
