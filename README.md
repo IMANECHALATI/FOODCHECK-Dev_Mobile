@@ -2,11 +2,7 @@
 
 FoodCheck est une application Android qui aide à mieux comprendre ce que l'on mange. On scanne le code-barres d'un produit alimentaire, et l'application affiche ses ingrédients, ses valeurs nutritionnelles et son Nutri-Score, puis signale les allergènes que l'on souhaite éviter.
 
-Projet de Développement Mobile, EMSI 2026-2027.
-
-| Accueil | Analyse nutritionnelle | Mes alertes | Allergènes |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/images/accueil.png" width="200" alt="Écran d'accueil"> | <img src="docs/images/analyse.png" width="200" alt="Analyse nutritionnelle d'un produit"> | <img src="docs/images/alertes.png" width="200" alt="Liste des alertes"> | <img src="docs/images/allergenes.png" width="200" alt="Paramètres des allergènes"> |
+Projet de Développement Mobile.
 
 ## Fonctionnalités
 
@@ -18,7 +14,7 @@ Projet de Développement Mobile, EMSI 2026-2027.
 - **Alertes et notifications** : liste d'alertes enregistrées, notification à la recherche d'un produit et rappel quotidien.
 - **Historique** : produits enregistrés sur le téléphone, avec recherche, filtre par date, modification, suppression et partage. Leurs informations restent consultables sans connexion.
 
-> Les informations viennent d'une base collaborative et peuvent être incomplètes. L'absence d'un allergène dans l'application ne garantit pas son absence dans le produit : vérifiez toujours l'étiquette.
+
 
 ## Installation
 
