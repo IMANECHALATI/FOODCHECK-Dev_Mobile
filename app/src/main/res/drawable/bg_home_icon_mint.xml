@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : FoodCheck
+    Fichier : bg_home_icon_mint.xml
+    Description : Forme : fond menthe arrondi d'une icone
+    Responsable(s) :
+    - Youssef OUHAMMOU
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/home_mint" />
+    <corners android:radius="14dp" />
+</shape>

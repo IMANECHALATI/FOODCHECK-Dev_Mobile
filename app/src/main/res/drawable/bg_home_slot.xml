@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : FoodCheck
+    Fichier : bg_home_slot.xml
+    Description : Forme : fente d'impression du ticket
+    Responsable(s) :
+    - Youssef OUHAMMOU
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/home_slot" />
+    <corners android:radius="6dp" />
+</shape>

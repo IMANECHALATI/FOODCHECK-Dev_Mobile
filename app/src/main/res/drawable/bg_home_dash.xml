@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : FoodCheck
+    Fichier : bg_home_dash.xml
+    Description : Forme : ligne pointillee du ticket
+    Responsable(s) :
+    - Youssef OUHAMMOU
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="line">
+    <stroke
+        android:width="1dp"
+        android:color="@color/home_leaf_dark"
+        android:dashGap="4dp"
+        android:dashWidth="5dp" />
+</shape>
