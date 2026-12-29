@@ -1,11 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Projet : FoodCheck
-    Fichier : item_product.xml
     Description : Element (carte) d'un produit dans la liste de l'historique
-    Responsable(s) :
-    - Youssef [NOM]
--->
+    -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     style="@style/FoodCheck.Card"
     android:layout_width="match_parent"

@@ -1,10 +1,6 @@
 /*
- * Projet : FoodCheck
- * Fichier : ProductAdapter.java
- * Description : Adaptateur de la ListView de l'historique (ArrayAdapter personnalise)
- * Responsable(s) :
- * - Youssef [NOM]
- */
+* Description : Adaptateur de la ListView de l'historique (ArrayAdapter personnalise)
+*/
 package com.example.foodcheck.adapter;
 
 import android.content.Context;

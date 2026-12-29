@@ -1,9 +1,5 @@
 /*
- * Projet : FoodCheck
- * Fichier : DbExecutor.java
  * Description : Execute les acces SQLite dans un thread secondaire, puis rend le resultat a l'interface
- * Responsable(s) :
- * - Youssef OUHAMMOU
  */
 package com.example.foodcheck.data;
 

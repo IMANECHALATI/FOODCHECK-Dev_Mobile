@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Projet : FoodCheck
-    Fichier : strings_home.xml
     Description : Textes des modules accueil et historique
-    Responsable(s) :
-    - Youssef OUHAMMOU
+
 -->
 <resources>
     <string name="title_home">FoodCheck</string>

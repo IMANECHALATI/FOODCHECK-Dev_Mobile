@@ -1,9 +1,5 @@
 /*
- * Projet : FoodCheck
- * Fichier : HistoryActivity.java
  * Description : Historique : liste, recherche, PopupMenu, modification, suppression et filtre par date
- * Responsable(s) :
- * - Youssef OUHAMMOU
  */
 package com.example.foodcheck.ui.history;
 

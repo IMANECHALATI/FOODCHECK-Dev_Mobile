@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Projet : FoodCheck
-    Fichier : menu_history.xml
     Description : Menu d'options de l'historique (filtre par date)
-    Responsable(s) :
-    - Youssef [NOM]
+
 -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item

@@ -1,9 +1,5 @@
 /*
- * Projet : FoodCheck
- * Fichier : HomeActivity.java
  * Description : Accueil : choix de la methode de recherche et dernier produit
- * Responsable(s) :
- * - Youssef OUHAMMOU
  */
 package com.example.foodcheck.ui.home;
 

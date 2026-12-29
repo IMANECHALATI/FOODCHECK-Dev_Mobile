@@ -1,9 +1,5 @@
 /*
- * Projet : FoodCheck
- * Fichier : ProductDAO.java
  * Description : Operations CRUD sur la table products (historique des produits analyses)
- * Responsable(s) :
- * - Youssef OUHAMMOU
  */
 package com.example.foodcheck.data;
 
@@ -33,6 +29,7 @@ public class ProductDAO {
     // =================== CREATE ===================
 
     /**
+     *   CRUD
      * Enregistre un produit apres son analyse, sans doublon de code-barres.
      * Meme contrat que FakeData.addToHistory() :
      * @return true si le produit a ete ajoute, false s'il existait deja (ses donnees et sa date sont mises a jour).
